@@ -122,8 +122,9 @@ static void compute_gru(const GRULayer *gru, float *state, const float *input)
       sum += (r[i]*sum_r);
       sum = tansig_approx(WEIGHTS_SCALE*sum);
       h[i] = (1-z[i])*sum + z[i]*state[i];
-      state[i] = h[i];
+      // state[i] = h[i];
    }
+   for (i=0;i<N;i++) state[i] = h[i];
 }
 
 
