@@ -105,7 +105,7 @@ cp src_fp32/{gru.c,gru.h,gru_data.c,agc.h} src/
 make clean && make lib
 
 # Compare float and quantized outputs
-python compare_audio.py out_fp32.wav out_int8.wav --plot test/diff_int8.png
+python compare_audio.py test/out_fp32.wav test/out_int8.wav --plot test/diff_int8.png
 ```
 
 ## Contributions
