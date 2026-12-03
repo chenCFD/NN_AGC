@@ -93,19 +93,19 @@ Run inside `cpkg/` (for INT16, use `--bits 16`, `int16_out` and `out_int16.wav`)
 ```bash
 # Back up the float sources and generate the reference output
 cp -r src src_fp32
-make clean && make run IN=test/54-24-f.wav OUT=out_fp32.wav
+make clean && make run IN=test/54-24-f.wav OUT=test/out_fp32.wav
 
 # Quantize, rebuild and run
 python quantize.py --src-dir src_fp32 --bits 8
 cp int8_out/{gru.c,gru.h,gru_data.c,agc.h} src/
-make clean && make run IN=test/54-24-f.wav OUT=out_int8.wav
+make clean && make run IN=test/54-24-f.wav OUT=test/out_int8.wav
 
 # Restore the float version (required before generating training data)
 cp src_fp32/{gru.c,gru.h,gru_data.c,agc.h} src/
 make clean && make lib
 
 # Compare float and quantized outputs
-python compare_audio.py out_fp32.wav out_int8.wav --plot diff_int8.png
+python compare_audio.py out_fp32.wav out_int8.wav --plot test/diff_int8.png
 ```
 
 ## Contributions
