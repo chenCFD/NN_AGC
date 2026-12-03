@@ -10,7 +10,7 @@ import numpy as np
 from c_lib import Functions
 
 model = AGC_STFT_GRU(960, 10, 960, 480)   
-package = torch.load('ckpts_ver18/h40/best.pth.tar')
+package = torch.load('ckpts_pretrain/best.pth.tar')
 model.load_state_dict(package['state_dict'])
 
 model.cpu()

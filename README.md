@@ -24,11 +24,11 @@ output back to a consistent, balanced volume.
 
 | Before | After |
 |---|---|
-| ![before](picture/before.jpg) | ![after](picture/after.jpg) |
+| ![before](before.jpg) | ![after](after.jpg) |
 
 ## Overview
 
-The full pipeline goes: **Dataset → Feature extraction → Training → C conversion**.
+The full pipeline goes: **Dataset → Feature extraction → Training → C conversion → Quantization (optional)**.
 The steps below walk through the whole process, from preparing training data to
 running the final C inference binary.
 
@@ -86,20 +86,39 @@ make
 ./demo_agc test/54-24-f.wav test/out.wav
 ```
 
+### Step 6 (Optional): Quantize to INT8 / INT16
+
+Run inside `cpkg/` (for INT16, use `--bits 16`, `int16_out` and `out_int16.wav`):
+
+```bash
+# Back up the float sources and generate the reference output
+cp -r src src_fp32
+make clean && make run IN=test/54-24-f.wav OUT=out_fp32.wav
+
+# Quantize, rebuild and run
+python quantize.py --src-dir src_fp32 --bits 8
+cp int8_out/{gru.c,gru.h,gru_data.c,agc.h} src/
+make clean && make run IN=test/54-24-f.wav OUT=out_int8.wav
+
+# Restore the float version (required before generating training data)
+cp src_fp32/{gru.c,gru.h,gru_data.c,agc.h} src/
+make clean && make lib
+
+# Compare float and quantized outputs
+python compare_audio.py out_fp32.wav out_int8.wav --plot diff_int8.png
+```
+
 ## Contributions
 
-1. Builds on the AGC framework from
+1. Builds on the framework from
    [CARNIVAL-IITP/Automatic_gain_control](https://github.com/CARNIVAL-IITP/Automatic_gain_control),
    with modified data processing and data augmentation for higher-quality training data.
-2. Builds on the C inference framework from
-   [xiph/rnnoise](https://github.com/xiph/rnnoise).
-3. Converts the original Python inference pipeline into a C inference implementation
+2. Converts the original Python inference pipeline into a C inference implementation
    suitable for real-time / embedded use.
 
 ## Acknowledgements / References
 
 - [CARNIVAL-IITP/Automatic_gain_control](https://github.com/CARNIVAL-IITP/Automatic_gain_control)
-- [xiph/rnnoise](https://github.com/xiph/rnnoise)
 
 ## License
 

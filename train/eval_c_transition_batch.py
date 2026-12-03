@@ -7,9 +7,9 @@ from model import AGC_STFT_GRU
 from c_lib import Functions
 
 # ================= 1. 路徑與參數設定 =================
-INPUT_DIR = "/mnt/d/audio/Neural-AGC/nn-agc/test/final_test/selected"           # 輸入 WAV 檔的資料夾
-OUTPUT_DIR = "/mnt/d/audio/Neural-AGC/nn-agc/test/final_test/selected_nnagc_ver18" # 輸出結果的資料夾
-CKPT_PATH = 'ckpts/h40/best.pth.tar'
+INPUT_DIR = "test/selected"           # 輸入 WAV 檔的資料夾
+OUTPUT_DIR = "test/selected_nnagc_ver18" # 輸出結果的資料夾
+CKPT_PATH = 'ckpts_pretrain/best.pth.tar'
 LIB_PATH = "libnnagc.so.1"
 
 fs = 24000
